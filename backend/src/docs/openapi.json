@@ -1,0 +1,2430 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NagarSetu API",
+    "version": "1.0.0",
+    "description": "BrainForge Team 7 backend. Seeded logins (password Demo@1234): admin@nagarsetu.demo, citizen@nagarsetu.demo, waste@nagarsetu.demo (department). Send Login requests in Postman, or copy a JWT from POST /api/auth/login into the Authorize button (bearerAuth)."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Health"
+    },
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "Users (Admin)"
+    },
+    {
+      "name": "Meta & Geo"
+    },
+    {
+      "name": "Issues - Citizen"
+    },
+    {
+      "name": "Issues - Workflow (Admin/Department)"
+    },
+    {
+      "name": "Comments, Community & Flags"
+    },
+    {
+      "name": "Notifications"
+    },
+    {
+      "name": "Admin Dashboard & Analytics"
+    },
+    {
+      "name": "Admin Ops"
+    },
+    {
+      "name": "Announcements, Emergency, Maintenance, QR, Trips"
+    },
+    {
+      "name": "Stats (public aliases)"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Root",
+        "operationId": "Root0",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health + DB mode",
+        "operationId": "HealthDBmode1",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Register citizen",
+        "operationId": "Registercitizen2",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Test Citizen",
+                "phone_or_email": "testcitizen@example.com",
+                "password": "Demo@1234"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Login citizen (seeded)",
+        "operationId": "Logincitizenseeded3",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "phone_or_email": "citizen@nagarsetu.demo",
+                "password": "Demo@1234"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "My profile",
+        "operationId": "Myprofile4",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/otp/request": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "OTP request (simulated)",
+        "operationId": "OTPrequestsimulated5",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "description": "Non-production responses include dev_code.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "phone_or_email": "citizen@nagarsetu.demo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/otp/verify": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "OTP verify (simulated)",
+        "operationId": "OTPverifysimulated6",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "phone_or_email": "citizen@nagarsetu.demo",
+                "code": "123456"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users": {
+      "post": {
+        "tags": [
+          "Users (Admin)"
+        ],
+        "summary": "Create user (admin/department)",
+        "operationId": "Createuseradmindepartment7",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "New Dept User",
+                "email": "newdept@nagarsetu.demo",
+                "password": "Demo@1234",
+                "role": "department",
+                "department_id": "{{department_id}}"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Users (Admin)"
+        ],
+        "summary": "List users",
+        "operationId": "Listusers8",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "citizen"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/users/leaderboard": {
+      "get": {
+        "tags": [
+          "Users (Admin)"
+        ],
+        "summary": "Citizen leaderboard",
+        "operationId": "Citizenleaderboard9",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/users/badges": {
+      "get": {
+        "tags": [
+          "Users (Admin)"
+        ],
+        "summary": "List badges",
+        "operationId": "Listbadges10",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/users/{user_id}": {
+      "get": {
+        "tags": [
+          "Users (Admin)"
+        ],
+        "summary": "Get user by id",
+        "operationId": "Getuserbyid11",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Users (Admin)"
+        ],
+        "summary": "Update user (admin)",
+        "operationId": "Updateuseradmin12",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Renamed Citizen"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Categories",
+        "operationId": "Categories13",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/departments": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Departments",
+        "operationId": "Departments14",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/wards": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Wards",
+        "operationId": "Wards15",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/geo/search": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Area search",
+        "operationId": "Areasearch16",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mirpur"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/geo/reverse": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Reverse geocode + ward",
+        "operationId": "Reversegeocodeward17",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "23.8223"
+          },
+          {
+            "name": "lng",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "90.3654"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/issues/suggest/category": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Suggest category from text",
+        "operationId": "Suggestcategoryfromtext18",
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "রাস্তায় জলাবদ্ধতা, ড্রেন বন্ধ"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/feedback": {
+      "post": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Send feedback",
+        "operationId": "Sendfeedback19",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "issue_id": "{{issue_id}}",
+                "rating": 5,
+                "message": "App is fast on slow network"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/check-duplicate": {
+      "post": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Check duplicate (before submit)",
+        "operationId": "Checkduplicatebeforesubmit20",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "category_id": "{{category_id}}",
+                "lat": 23.9001,
+                "lng": 90.4001,
+                "description": "Overflowing garbage heap near smoke road"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/issues": {
+      "post": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Create issue (photo -> WebP)",
+        "operationId": "CreateissuephotoWebP21",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Attach a photo in the file field. Re-send same text/place to see the 409 duplicate flow (then support the existing issue or set force=true).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "example": "Overflowing garbage heap near smoke road, dustbin full"
+                  },
+                  "category_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "example": "Overflowing garbage near market"
+                  },
+                  "lat": {
+                    "type": "string",
+                    "example": "23.9001"
+                  },
+                  "lng": {
+                    "type": "string",
+                    "example": "90.4001"
+                  },
+                  "ward": {
+                    "type": "string",
+                    "example": "Mirpur"
+                  },
+                  "address": {
+                    "type": "string",
+                    "example": "Main Road, Mirpur, Dhaka"
+                  },
+                  "landmark": {
+                    "type": "string",
+                    "example": "Central Market"
+                  },
+                  "severity": {
+                    "type": "string",
+                    "example": "3"
+                  },
+                  "sensitive_location": {
+                    "type": "string",
+                    "example": "false"
+                  },
+                  "voice_transcript": {
+                    "type": "string"
+                  },
+                  "photo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Image file (converted to small WebP server-side)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "List issues (filtered)",
+        "operationId": "Listissuesfiltered22",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "submitted,verified"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "priority"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/issues/{issue_id}": {
+      "get": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Issue detail + timeline",
+        "operationId": "Issuedetailtimeline23",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Edit issue (reporter, before verification)",
+        "operationId": "Editissuereporterbeforeverification24",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Updated: garbage near market"
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Overflowing garbage heap near smoke road, updated details"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/support": {
+      "post": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Support issue",
+        "operationId": "Supportissue25",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Remove support",
+        "operationId": "Removesupport26",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/issues/{issue_id}/follow": {
+      "post": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Follow issue",
+        "operationId": "Followissue27",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/confirm": {
+      "post": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Confirm resolved (reporter)",
+        "operationId": "Confirmresolvedreporter28",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/reopen": {
+      "post": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Reopen with reason (reporter)",
+        "operationId": "Reopenwithreasonreporter29",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "reason": "Problem is still there, garbage returned"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/verify": {
+      "post": {
+        "tags": [
+          "Issues - Workflow (Admin/Department)"
+        ],
+        "summary": "Verify (admin)",
+        "operationId": "Verifyadmin30",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/assign": {
+      "post": {
+        "tags": [
+          "Issues - Workflow (Admin/Department)"
+        ],
+        "summary": "Assign to suggested department (admin)",
+        "operationId": "Assigntosuggesteddepartmentadmin31",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Empty body uses the routing suggestion. Or pass {\"department_id\":\"{{department_id}}\"}",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/start": {
+      "post": {
+        "tags": [
+          "Issues - Workflow (Admin/Department)"
+        ],
+        "summary": "Start work (department)",
+        "operationId": "Startworkdepartment32",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/resolve": {
+      "post": {
+        "tags": [
+          "Issues - Workflow (Admin/Department)"
+        ],
+        "summary": "Resolve with after-photo (department)",
+        "operationId": "Resolvewithafterphotodepartment33",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "example": "Cleaned and dustbin replaced"
+                  },
+                  "photo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Image file (converted to small WebP server-side)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/status": {
+      "post": {
+        "tags": [
+          "Issues - Workflow (Admin/Department)"
+        ],
+        "summary": "Generic status change",
+        "operationId": "Genericstatuschange34",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "to_status": "in_progress",
+                "note": "Team on site"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/after-photo": {
+      "post": {
+        "tags": [
+          "Issues - Workflow (Admin/Department)"
+        ],
+        "summary": "Upload after-photo only",
+        "operationId": "Uploadafterphotoonly35",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "photo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Image file (converted to small WebP server-side)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/directions": {
+      "get": {
+        "tags": [
+          "Issues - Workflow (Admin/Department)"
+        ],
+        "summary": "Directions to spot (OSRM)",
+        "operationId": "DirectionstospotOSRM36",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from_lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "23.8223"
+          },
+          {
+            "name": "from_lng",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "90.3654"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/issues/{issue_id}/comments": {
+      "get": {
+        "tags": [
+          "Comments, Community & Flags"
+        ],
+        "summary": "List comments",
+        "operationId": "Listcomments37",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Comments, Community & Flags"
+        ],
+        "summary": "Add comment",
+        "operationId": "Addcomment38",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "body": "I can see this too near the market entrance."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/comments/{comment_id}/hide": {
+      "patch": {
+        "tags": [
+          "Comments, Community & Flags"
+        ],
+        "summary": "Hide comment (admin moderation)",
+        "operationId": "Hidecommentadminmoderation39",
+        "parameters": [
+          {
+            "name": "comment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "hidden": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/community-verification": {
+      "post": {
+        "tags": [
+          "Comments, Community & Flags"
+        ],
+        "summary": "Community verification: still there",
+        "operationId": "Communityverificationstillthere40",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "still_there": true
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Comments, Community & Flags"
+        ],
+        "summary": "Get community verification",
+        "operationId": "Getcommunityverification41",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/issues/{issue_id}/flag": {
+      "post": {
+        "tags": [
+          "Comments, Community & Flags"
+        ],
+        "summary": "Flag issue for admin",
+        "operationId": "Flagissueforadmin42",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "reason": "Photo looks unrelated to the problem"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "My notifications",
+        "operationId": "Mynotifications43",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/notifications/unread-count": {
+      "get": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Unread count",
+        "operationId": "Unreadcount44",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/notifications/{notification_id}/read": {
+      "patch": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Mark one read",
+        "operationId": "Markoneread45",
+        "parameters": [
+          {
+            "name": "notification_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications/read-all": {
+      "post": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Mark all read",
+        "operationId": "Markallread46",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications/area-subscriptions": {
+      "post": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Subscribe to area alerts",
+        "operationId": "Subscribetoareaalerts47",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "ward": "Mirpur",
+                "radius_m": 1000
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "List area subscriptions",
+        "operationId": "Listareasubscriptions48",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/notifications/area-subscriptions/{subscription_id}": {
+      "delete": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Delete area subscription",
+        "operationId": "Deleteareasubscription49",
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/dashboard": {
+      "get": {
+        "tags": [
+          "Admin Dashboard & Analytics"
+        ],
+        "summary": "Dashboard counts + charts",
+        "operationId": "Dashboardcountscharts50",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/queue": {
+      "get": {
+        "tags": [
+          "Admin Dashboard & Analytics"
+        ],
+        "summary": "Priority queue",
+        "operationId": "Priorityqueue51",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "submitted,verified"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/red-zones": {
+      "get": {
+        "tags": [
+          "Admin Dashboard & Analytics"
+        ],
+        "summary": "Red alert zones",
+        "operationId": "Redalertzones52",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/admin/hotspots": {
+      "get": {
+        "tags": [
+          "Admin Dashboard & Analytics"
+        ],
+        "summary": "Hotspots",
+        "operationId": "Hotspots53",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/admin/scoreboard": {
+      "get": {
+        "tags": [
+          "Admin Dashboard & Analytics"
+        ],
+        "summary": "Ward/department scoreboard",
+        "operationId": "Warddepartmentscoreboard54",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/admin/recurring": {
+      "get": {
+        "tags": [
+          "Admin Dashboard & Analytics"
+        ],
+        "summary": "Recurring problems",
+        "operationId": "Recurringproblems55",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/simulate-day": {
+      "post": {
+        "tags": [
+          "Admin Ops"
+        ],
+        "summary": "Simulate a day (demo burst)",
+        "operationId": "Simulateadaydemoburst56",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "count": 8
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/db-status": {
+      "get": {
+        "tags": [
+          "Admin Ops"
+        ],
+        "summary": "DB status + outbox pending",
+        "operationId": "DBstatusoutboxpending57",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/outbox/replay": {
+      "post": {
+        "tags": [
+          "Admin Ops"
+        ],
+        "summary": "Replay outbox now",
+        "operationId": "Replayoutboxnow58",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/audit-logs": {
+      "get": {
+        "tags": [
+          "Admin Ops"
+        ],
+        "summary": "Audit logs",
+        "operationId": "Auditlogs59",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "50"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/flags": {
+      "get": {
+        "tags": [
+          "Admin Ops"
+        ],
+        "summary": "Pending issue flags",
+        "operationId": "Pendingissueflags60",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "pending"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/settings": {
+      "get": {
+        "tags": [
+          "Admin Ops"
+        ],
+        "summary": "Get settings",
+        "operationId": "Getsettings61",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Admin Ops"
+        ],
+        "summary": "Update setting",
+        "operationId": "Updatesetting62",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "key": "demo_banner",
+                "value": "Report potholes this week"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/announcements": {
+      "post": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Create announcement (admin)",
+        "operationId": "Createannouncementadmin63",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "ward": "Mirpur",
+                "title": "Road cleaning Sunday",
+                "message": "Waste trucks will run 7am-10am in Mirpur."
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "List announcements",
+        "operationId": "Listannouncements64",
+        "parameters": [
+          {
+            "name": "ward",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mirpur"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/admin/emergency-alerts": {
+      "post": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Create emergency alert (admin)",
+        "operationId": "Createemergencyalertadmin65",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "ward": "Motijheel",
+                "severity": "high",
+                "title": "Heavy waterlogging",
+                "message": "Avoid Motijheel main road."
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "List emergency alerts",
+        "operationId": "Listemergencyalerts66",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/admin/maintenance": {
+      "post": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Create maintenance schedule",
+        "operationId": "Createmaintenanceschedule67",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "ward": "Mirpur",
+                "title": "Drain cleaning",
+                "description": "Scheduled drain cleaning",
+                "starts_at": "2026-12-21T09:00:00.000Z",
+                "ends_at": "2026-12-21T12:00:00.000Z"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "List maintenance schedules",
+        "operationId": "Listmaintenanceschedules68",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/admin/qr-locations": {
+      "post": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Create QR location (admin)",
+        "operationId": "CreateQRlocationadmin69",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Mirpur Market Gate",
+                "latitude": 23.8223,
+                "longitude": 90.3654,
+                "ward": "Mirpur",
+                "qr_code": "TEST-QR-1"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "List QR locations (admin)",
+        "operationId": "ListQRlocationsadmin70",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/qr/{qr_code}": {
+      "get": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Resolve QR code (scan -> prefill)",
+        "operationId": "ResolveQRcodescanprefill71",
+        "parameters": [
+          {
+            "name": "qr_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/admin/trips": {
+      "post": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Create trip - group issues (admin)",
+        "operationId": "Createtripgroupissuesadmin72",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "department_id": "{{department_id}}",
+                "planned_at": "2026-12-21T09:00:00.000Z",
+                "issue_ids": [
+                  "{{issue_id}}"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "List trips (admin)",
+        "operationId": "Listtripsadmin73",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/stats/dashboard": {
+      "get": {
+        "tags": [
+          "Stats (public aliases)"
+        ],
+        "summary": "Stats dashboard (admin)",
+        "operationId": "Statsdashboardadmin74",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/stats/scoreboard": {
+      "get": {
+        "tags": [
+          "Stats (public aliases)"
+        ],
+        "summary": "Stats scoreboard",
+        "operationId": "Statsscoreboard75",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/stats/red-zones": {
+      "get": {
+        "tags": [
+          "Stats (public aliases)"
+        ],
+        "summary": "Stats red zones",
+        "operationId": "Statsredzones76",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/stats/hotspots": {
+      "get": {
+        "tags": [
+          "Stats (public aliases)"
+        ],
+        "summary": "Stats hotspots",
+        "operationId": "Statshotspots77",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/stats/recurring": {
+      "get": {
+        "tags": [
+          "Stats (public aliases)"
+        ],
+        "summary": "Stats recurring (admin)",
+        "operationId": "Statsrecurringadmin78",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  }
+}

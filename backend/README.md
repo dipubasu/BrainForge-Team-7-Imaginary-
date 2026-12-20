@@ -91,6 +91,11 @@ their department's work; only the reporter can confirm/reopen; resolve requires 
 - **Never commit `.env`** (contains the connection string). Rotate the DB password if it was
   shared outside the team.
 
+## API docs
+
+- Swagger UI: `http://localhost:4000/api-docs` (OpenAPI JSON at `/api-docs/openapi.json`)
+- Spec is generated from the Postman collection: `npm run generate:openapi` (regenerate after collection changes)
+
 ## Postman
 
 Import both files from `postman/`:

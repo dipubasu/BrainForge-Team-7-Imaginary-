@@ -1,6 +1,8 @@
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
+import fs from 'node:fs';
+import swaggerUi from 'swagger-ui-express';
 import { config } from './config/env.js';
 import { getDbStatus, countPendingOutbox } from './config/db.js';
 import { apiLimiter } from './middleware/rateLimit.js';
@@ -12,8 +14,13 @@ import issuesRoutes from './routes/issues.routes.js';
 import notificationsRoutes from './routes/notifications.routes.js';
 import { adminRouter, statsRouter } from './routes/admin.routes.js';
 
+const openApiSpec = JSON.parse(fs.readFileSync(new URL('./docs/openapi.json', import.meta.url), 'utf8'));
+
 export function createApp() {
   const app = express();
+  // Docs before helmet: Swagger UI needs its inline scripts/assets unblocked by CSP.
+  app.get('/api-docs/openapi.json', (_req, res) => res.json(openApiSpec));
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec, { customSiteTitle: 'NagarSetu API Docs' }));
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.use(cors({
     origin: config.corsOrigin === '*' ? true : config.corsOrigin.split(',').map((s) => s.trim()),
@@ -21,7 +28,7 @@ export function createApp() {
   }));
   app.use(express.json({ limit: '1mb' }));
 
-  app.get('/', (_req, res) => res.json({ name: 'NagarSetu API', version: '1.0.0' }));
+  app.get('/', (_req, res) => res.json({ name: 'NagarSetu API', version: '1.0.0', docs: '/api-docs', openapi: '/api-docs/openapi.json', health: '/api/health' }));
   app.get('/api/health', async (_req, res) => {
     res.json({ status: 'ok', db: getDbStatus(), pendingOutbox: await countPendingOutbox().catch(() => -1) });
   });
