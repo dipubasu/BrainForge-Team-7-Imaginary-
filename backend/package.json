@@ -15,7 +15,8 @@
     "db:replay-outbox": "node src/scripts/replayOutbox.js",
     "test": "node --test",
     "smoke": "node src/scripts/smoke.js",
-    "generate:openapi": "node src/docs/generateOpenApi.mjs"
+    "generate:openapi": "node src/docs/generateOpenApi.mjs",
+    "seed:chittagong": "node src/scripts/seedChittagong.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

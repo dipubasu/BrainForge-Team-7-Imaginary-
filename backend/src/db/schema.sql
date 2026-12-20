@@ -287,6 +287,22 @@ CREATE TABLE IF NOT EXISTS translations (
   id TEXT PRIMARY KEY, key TEXT NOT NULL, language TEXT NOT NULL, value TEXT, UNIQUE (key, language)
 );
 
+CREATE TABLE IF NOT EXISTS geo_locations (
+  id TEXT PRIMARY KEY,
+  slug TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  name_bn TEXT,
+  level TEXT NOT NULL CHECK (level IN ('division', 'district', 'upazila', 'thana', 'union', 'post_office')),
+  parent_id TEXT REFERENCES geo_locations(id),
+  centroid_lat REAL,
+  centroid_lng REAL,
+  boundary_geojson TEXT,
+  postcode TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_geo_parent ON geo_locations(parent_id, level);
 CREATE INDEX IF NOT EXISTS idx_issues_status ON issues(status);
 CREATE INDEX IF NOT EXISTS idx_issues_category ON issues(category_id);
 CREATE INDEX IF NOT EXISTS idx_issues_ward ON issues(ward);

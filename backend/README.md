@@ -91,6 +91,17 @@ their department's work; only the reporter can confirm/reopen; resolve requires 
 - **Never commit `.env`** (contains the connection string). Rotate the DB password if it was
   shared outside the team.
 
+## Chattogram geo seed (full hierarchy)
+
+`npm run seed:chittagong` rebuilds `geo_locations` in both databases with the complete
+Chattogram Division tree (filtered dataset in `src/db/chittagong-geo-source.json`, from
+[nuhil/bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode)):
+
+**Division (1) → District (11) → Upazila (104) → Union (950)**, plus **Thana (1) → Post Office (336 with postcodes)**
+under Chattogram district for city-corporation post offices. Nodes carry Bangla names and
+dataset coordinates where available (`centroid_lat/lng`); `boundary_geojson` is reserved for
+official polygons. APIs: `GET /api/geo/divisions|districts|upazilas|unions|post-offices|tree`.
+
 ## API docs
 
 - Swagger UI: `http://localhost:4000/api-docs` (OpenAPI JSON at `/api-docs/openapi.json`)

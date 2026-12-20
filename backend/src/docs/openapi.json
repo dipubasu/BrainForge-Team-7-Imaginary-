@@ -522,13 +522,143 @@
         }
       }
     },
+    "/api/geo/divisions": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Geo divisions (root)",
+        "operationId": "Geodivisionsroot18",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/geo/districts": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Geo districts of Chattogram",
+        "operationId": "GeodistrictsofChattogram19",
+        "parameters": [
+          {
+            "name": "division_slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "chattogram-division"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/geo/upazilas": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Geo upazilas of a district",
+        "operationId": "Geoupazilasofadistrict20",
+        "parameters": [
+          {
+            "name": "district_slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "cumilla"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/geo/unions": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Geo unions of an upazila",
+        "operationId": "Geounionsofanupazila21",
+        "parameters": [
+          {
+            "name": "upazila_slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "cumilla-debidwar"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/geo/post-offices": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Geo post offices of a district",
+        "operationId": "Geopostofficesofadistrict22",
+        "parameters": [
+          {
+            "name": "district_slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "chattogram"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
+    "/api/geo/tree": {
+      "get": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Geo full tree division>district>upazila>union/postoffice",
+        "operationId": "Geofulltreedivisiondistrictupazilaunionpostoffice23",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        }
+      }
+    },
     "/api/issues/suggest/category": {
       "get": {
         "tags": [
           "Meta & Geo"
         ],
         "summary": "Suggest category from text",
-        "operationId": "Suggestcategoryfromtext18",
+        "operationId": "Suggestcategoryfromtext24",
         "parameters": [
           {
             "name": "text",
@@ -553,7 +683,7 @@
           "Meta & Geo"
         ],
         "summary": "Send feedback",
-        "operationId": "Sendfeedback19",
+        "operationId": "Sendfeedback25",
         "parameters": [],
         "responses": {
           "default": {
@@ -588,7 +718,7 @@
           "Issues - Citizen"
         ],
         "summary": "Check duplicate (before submit)",
-        "operationId": "Checkduplicatebeforesubmit20",
+        "operationId": "Checkduplicatebeforesubmit26",
         "parameters": [],
         "responses": {
           "default": {
@@ -624,7 +754,7 @@
           "Issues - Citizen"
         ],
         "summary": "Create issue (photo -> WebP)",
-        "operationId": "CreateissuephotoWebP21",
+        "operationId": "CreateissuephotoWebP27",
         "parameters": [],
         "responses": {
           "default": {
@@ -702,7 +832,7 @@
           "Issues - Citizen"
         ],
         "summary": "List issues (filtered)",
-        "operationId": "Listissuesfiltered22",
+        "operationId": "Listissuesfiltered28",
         "parameters": [
           {
             "name": "status",
@@ -750,7 +880,7 @@
           "Issues - Citizen"
         ],
         "summary": "Issue detail + timeline",
-        "operationId": "Issuedetailtimeline23",
+        "operationId": "Issuedetailtimeline29",
         "parameters": [
           {
             "name": "issue_id",
@@ -777,7 +907,7 @@
           "Issues - Citizen"
         ],
         "summary": "Edit issue (reporter, before verification)",
-        "operationId": "Editissuereporterbeforeverification24",
+        "operationId": "Editissuereporterbeforeverification30",
         "parameters": [
           {
             "name": "issue_id",
@@ -826,7 +956,7 @@
           "Issues - Citizen"
         ],
         "summary": "Support issue",
-        "operationId": "Supportissue25",
+        "operationId": "Supportissue31",
         "parameters": [
           {
             "name": "issue_id",
@@ -864,7 +994,7 @@
           "Issues - Citizen"
         ],
         "summary": "Remove support",
-        "operationId": "Removesupport26",
+        "operationId": "Removesupport32",
         "parameters": [
           {
             "name": "issue_id",
@@ -893,7 +1023,7 @@
           "Issues - Citizen"
         ],
         "summary": "Follow issue",
-        "operationId": "Followissue27",
+        "operationId": "Followissue33",
         "parameters": [
           {
             "name": "issue_id",
@@ -933,7 +1063,7 @@
           "Issues - Citizen"
         ],
         "summary": "Confirm resolved (reporter)",
-        "operationId": "Confirmresolvedreporter28",
+        "operationId": "Confirmresolvedreporter34",
         "parameters": [
           {
             "name": "issue_id",
@@ -973,7 +1103,7 @@
           "Issues - Citizen"
         ],
         "summary": "Reopen with reason (reporter)",
-        "operationId": "Reopenwithreasonreporter29",
+        "operationId": "Reopenwithreasonreporter35",
         "parameters": [
           {
             "name": "issue_id",
@@ -1015,7 +1145,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Verify (admin)",
-        "operationId": "Verifyadmin30",
+        "operationId": "Verifyadmin36",
         "parameters": [
           {
             "name": "issue_id",
@@ -1055,7 +1185,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Assign to suggested department (admin)",
-        "operationId": "Assigntosuggesteddepartmentadmin31",
+        "operationId": "Assigntosuggesteddepartmentadmin37",
         "parameters": [
           {
             "name": "issue_id",
@@ -1096,7 +1226,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Start work (department)",
-        "operationId": "Startworkdepartment32",
+        "operationId": "Startworkdepartment38",
         "parameters": [
           {
             "name": "issue_id",
@@ -1136,7 +1266,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Resolve with after-photo (department)",
-        "operationId": "Resolvewithafterphotodepartment33",
+        "operationId": "Resolvewithafterphotodepartment39",
         "parameters": [
           {
             "name": "issue_id",
@@ -1186,7 +1316,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Generic status change",
-        "operationId": "Genericstatuschange34",
+        "operationId": "Genericstatuschange40",
         "parameters": [
           {
             "name": "issue_id",
@@ -1229,7 +1359,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Upload after-photo only",
-        "operationId": "Uploadafterphotoonly35",
+        "operationId": "Uploadafterphotoonly41",
         "parameters": [
           {
             "name": "issue_id",
@@ -1275,7 +1405,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Directions to spot (OSRM)",
-        "operationId": "DirectionstospotOSRM36",
+        "operationId": "DirectionstospotOSRM42",
         "parameters": [
           {
             "name": "issue_id",
@@ -1322,7 +1452,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "List comments",
-        "operationId": "Listcomments37",
+        "operationId": "Listcomments43",
         "parameters": [
           {
             "name": "issue_id",
@@ -1344,7 +1474,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "Add comment",
-        "operationId": "Addcomment38",
+        "operationId": "Addcomment44",
         "parameters": [
           {
             "name": "issue_id",
@@ -1386,7 +1516,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "Hide comment (admin moderation)",
-        "operationId": "Hidecommentadminmoderation39",
+        "operationId": "Hidecommentadminmoderation45",
         "parameters": [
           {
             "name": "comment_id",
@@ -1428,7 +1558,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "Community verification: still there",
-        "operationId": "Communityverificationstillthere40",
+        "operationId": "Communityverificationstillthere46",
         "parameters": [
           {
             "name": "issue_id",
@@ -1468,7 +1598,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "Get community verification",
-        "operationId": "Getcommunityverification41",
+        "operationId": "Getcommunityverification47",
         "parameters": [
           {
             "name": "issue_id",
@@ -1492,7 +1622,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "Flag issue for admin",
-        "operationId": "Flagissueforadmin42",
+        "operationId": "Flagissueforadmin48",
         "parameters": [
           {
             "name": "issue_id",
@@ -1534,7 +1664,7 @@
           "Notifications"
         ],
         "summary": "My notifications",
-        "operationId": "Mynotifications43",
+        "operationId": "Mynotifications49",
         "parameters": [
           {
             "name": "limit",
@@ -1564,7 +1694,7 @@
           "Notifications"
         ],
         "summary": "Unread count",
-        "operationId": "Unreadcount44",
+        "operationId": "Unreadcount50",
         "parameters": [],
         "responses": {
           "default": {
@@ -1584,7 +1714,7 @@
           "Notifications"
         ],
         "summary": "Mark one read",
-        "operationId": "Markoneread45",
+        "operationId": "Markoneread51",
         "parameters": [
           {
             "name": "notification_id",
@@ -1624,7 +1754,7 @@
           "Notifications"
         ],
         "summary": "Mark all read",
-        "operationId": "Markallread46",
+        "operationId": "Markallread52",
         "parameters": [],
         "responses": {
           "default": {
@@ -1655,7 +1785,7 @@
           "Notifications"
         ],
         "summary": "Subscribe to area alerts",
-        "operationId": "Subscribetoareaalerts47",
+        "operationId": "Subscribetoareaalerts53",
         "parameters": [],
         "responses": {
           "default": {
@@ -1687,7 +1817,7 @@
           "Notifications"
         ],
         "summary": "List area subscriptions",
-        "operationId": "Listareasubscriptions48",
+        "operationId": "Listareasubscriptions54",
         "parameters": [],
         "responses": {
           "default": {
@@ -1707,7 +1837,7 @@
           "Notifications"
         ],
         "summary": "Delete area subscription",
-        "operationId": "Deleteareasubscription49",
+        "operationId": "Deleteareasubscription55",
         "parameters": [
           {
             "name": "subscription_id",
@@ -1736,7 +1866,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Dashboard counts + charts",
-        "operationId": "Dashboardcountscharts50",
+        "operationId": "Dashboardcountscharts56",
         "parameters": [],
         "responses": {
           "default": {
@@ -1756,7 +1886,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Priority queue",
-        "operationId": "Priorityqueue51",
+        "operationId": "Priorityqueue57",
         "parameters": [
           {
             "name": "status",
@@ -1795,7 +1925,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Red alert zones",
-        "operationId": "Redalertzones52",
+        "operationId": "Redalertzones58",
         "parameters": [],
         "responses": {
           "default": {
@@ -1810,7 +1940,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Hotspots",
-        "operationId": "Hotspots53",
+        "operationId": "Hotspots59",
         "parameters": [],
         "responses": {
           "default": {
@@ -1825,7 +1955,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Ward/department scoreboard",
-        "operationId": "Warddepartmentscoreboard54",
+        "operationId": "Warddepartmentscoreboard60",
         "parameters": [],
         "responses": {
           "default": {
@@ -1840,7 +1970,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Recurring problems",
-        "operationId": "Recurringproblems55",
+        "operationId": "Recurringproblems61",
         "parameters": [],
         "responses": {
           "default": {
@@ -1860,7 +1990,7 @@
           "Admin Ops"
         ],
         "summary": "Simulate a day (demo burst)",
-        "operationId": "Simulateadaydemoburst56",
+        "operationId": "Simulateadaydemoburst62",
         "parameters": [],
         "responses": {
           "default": {
@@ -1893,7 +2023,7 @@
           "Admin Ops"
         ],
         "summary": "DB status + outbox pending",
-        "operationId": "DBstatusoutboxpending57",
+        "operationId": "DBstatusoutboxpending63",
         "parameters": [],
         "responses": {
           "default": {
@@ -1913,7 +2043,7 @@
           "Admin Ops"
         ],
         "summary": "Replay outbox now",
-        "operationId": "Replayoutboxnow58",
+        "operationId": "Replayoutboxnow64",
         "parameters": [],
         "responses": {
           "default": {
@@ -1944,7 +2074,7 @@
           "Admin Ops"
         ],
         "summary": "Audit logs",
-        "operationId": "Auditlogs59",
+        "operationId": "Auditlogs65",
         "parameters": [
           {
             "name": "limit",
@@ -1974,7 +2104,7 @@
           "Admin Ops"
         ],
         "summary": "Pending issue flags",
-        "operationId": "Pendingissueflags60",
+        "operationId": "Pendingissueflags66",
         "parameters": [
           {
             "name": "status",
@@ -2004,7 +2134,7 @@
           "Admin Ops"
         ],
         "summary": "Get settings",
-        "operationId": "Getsettings61",
+        "operationId": "Getsettings67",
         "parameters": [],
         "responses": {
           "default": {
@@ -2022,7 +2152,7 @@
           "Admin Ops"
         ],
         "summary": "Update setting",
-        "operationId": "Updatesetting62",
+        "operationId": "Updatesetting68",
         "parameters": [],
         "responses": {
           "default": {
@@ -2056,7 +2186,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create announcement (admin)",
-        "operationId": "Createannouncementadmin63",
+        "operationId": "Createannouncementadmin69",
         "parameters": [],
         "responses": {
           "default": {
@@ -2089,7 +2219,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List announcements",
-        "operationId": "Listannouncements64",
+        "operationId": "Listannouncements70",
         "parameters": [
           {
             "name": "ward",
@@ -2114,7 +2244,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create emergency alert (admin)",
-        "operationId": "Createemergencyalertadmin65",
+        "operationId": "Createemergencyalertadmin71",
         "parameters": [],
         "responses": {
           "default": {
@@ -2148,7 +2278,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List emergency alerts",
-        "operationId": "Listemergencyalerts66",
+        "operationId": "Listemergencyalerts72",
         "parameters": [],
         "responses": {
           "default": {
@@ -2163,7 +2293,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create maintenance schedule",
-        "operationId": "Createmaintenanceschedule67",
+        "operationId": "Createmaintenanceschedule73",
         "parameters": [],
         "responses": {
           "default": {
@@ -2198,7 +2328,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List maintenance schedules",
-        "operationId": "Listmaintenanceschedules68",
+        "operationId": "Listmaintenanceschedules74",
         "parameters": [],
         "responses": {
           "default": {
@@ -2213,7 +2343,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create QR location (admin)",
-        "operationId": "CreateQRlocationadmin69",
+        "operationId": "CreateQRlocationadmin75",
         "parameters": [],
         "responses": {
           "default": {
@@ -2248,7 +2378,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List QR locations (admin)",
-        "operationId": "ListQRlocationsadmin70",
+        "operationId": "ListQRlocationsadmin76",
         "parameters": [],
         "responses": {
           "default": {
@@ -2268,7 +2398,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Resolve QR code (scan -> prefill)",
-        "operationId": "ResolveQRcodescanprefill71",
+        "operationId": "ResolveQRcodescanprefill77",
         "parameters": [
           {
             "name": "qr_code",
@@ -2292,7 +2422,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create trip - group issues (admin)",
-        "operationId": "Createtripgroupissuesadmin72",
+        "operationId": "Createtripgroupissuesadmin78",
         "parameters": [],
         "responses": {
           "default": {
@@ -2327,7 +2457,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List trips (admin)",
-        "operationId": "Listtripsadmin73",
+        "operationId": "Listtripsadmin79",
         "parameters": [],
         "responses": {
           "default": {
@@ -2347,7 +2477,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats dashboard (admin)",
-        "operationId": "Statsdashboardadmin74",
+        "operationId": "Statsdashboardadmin80",
         "parameters": [],
         "responses": {
           "default": {
@@ -2367,7 +2497,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats scoreboard",
-        "operationId": "Statsscoreboard75",
+        "operationId": "Statsscoreboard81",
         "parameters": [],
         "responses": {
           "default": {
@@ -2382,7 +2512,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats red zones",
-        "operationId": "Statsredzones76",
+        "operationId": "Statsredzones82",
         "parameters": [],
         "responses": {
           "default": {
@@ -2397,7 +2527,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats hotspots",
-        "operationId": "Statshotspots77",
+        "operationId": "Statshotspots83",
         "parameters": [],
         "responses": {
           "default": {
@@ -2412,7 +2542,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats recurring (admin)",
-        "operationId": "Statsrecurringadmin78",
+        "operationId": "Statsrecurringadmin84",
         "parameters": [],
         "responses": {
           "default": {

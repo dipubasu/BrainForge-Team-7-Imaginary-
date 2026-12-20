@@ -743,6 +743,153 @@
           }
         },
         {
+          "name": "Geo divisions (root)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/geo/divisions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "geo",
+                "divisions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Geo districts of Chattogram",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/geo/districts?division_slug=chattogram-division",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "geo",
+                "districts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Geo upazilas of a district",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/geo/upazilas?district_slug=cumilla",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "geo",
+                "upazilas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Geo unions of an upazila",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/geo/unions?upazila_slug=cumilla-debidwar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "geo",
+                "unions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Geo post offices of a district",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/geo/post-offices?district_slug=chattogram",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "geo",
+                "post-offices"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Geo post offices search",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/geo/post-offices?q=GPO",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "geo",
+                "post-offices"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Geo full tree division>district>upazila>union/postoffice",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/geo/tree",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "geo",
+                "tree"
+              ]
+            }
+          }
+        },
+        {
           "name": "Suggest category from text",
           "request": {
             "auth": {
