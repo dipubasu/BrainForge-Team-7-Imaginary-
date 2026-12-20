@@ -36,11 +36,11 @@ mirrored to the other database; writes that can't reach the mirror are queued in
 the `outbox` table and replayed on startup, every 30 s, via
 `POST /api/admin/outbox/replay`, or `npm run db:replay-outbox`.
 
-## Demo accounts (seeded in both databases, password `Demo@1234`)
+## Demo accounts (password `123`)
 
 | Email | Role |
 |---|---|
-| `admin@nagarsetu.demo` | admin |
+| `admin@gmail.com` | admin |
 | `citizen@nagarsetu.demo`, `rahim@nagarsetu.demo` | citizen |
 | `waste@` `roads@` `water@` `lights@` `parks@` `nagarsetu.demo` | department teams |
 
