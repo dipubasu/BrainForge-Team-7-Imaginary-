@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NagarSetu — Smart City GIS Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    #toolbar {
+      position: fixed; top: 12px; left: 12px; z-index: 1000;
+      background: #fff; padding: 10px 14px; border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18); display: flex; gap: 8px; align-items: center;
+    }
+    #map { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <strong>NagarSetu GIS</strong>
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="waterlogging">Waterlogging</option>
+      <option value="roads">Roads</option>
+      <option value="waste">Waste</option>
+      <option value="streetlights">Streetlights</option>
+      <option value="public_spaces">Public Spaces</option>
+    </select>
+    <button id="toggleHeatBtn" type="button">Toggle Hotspots</button>
+  </div>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
