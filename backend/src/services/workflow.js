@@ -55,8 +55,13 @@ export async function changeStatus(issue, { toStatus, actor, note = null, depart
     if (afterPhotoUrl) fields.photo_after_url = afterPhotoUrl;
     fields.resolved_at = nowIso();
   }
+  if (toStatus === 'citizen_confirmed') {
+    fields.citizen_confirmed_at = nowIso();
+  }
   if (toStatus === 'reopened') {
     fields.resolved_at = null;
+    fields.citizen_confirmed_at = null;
+    fields.reopen_count = (issue.reopen_count || 0) + 1;
     if (!note) throw new AppError(422, 'A reason is required to reopen');
   }
 

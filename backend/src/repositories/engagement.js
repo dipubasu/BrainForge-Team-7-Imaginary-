@@ -78,9 +78,17 @@ export async function addComment({ issueId, userId, body }) {
 export async function commentsFor(issueId, { includeHidden = false } = {}) {
   return query(`SELECT * FROM comments WHERE issue_id = ? ${includeHidden ? '' : 'AND is_hidden = 0'} ORDER BY created_at ASC`, [issueId]);
 }
+export async function findCommentById(id) {
+  return (await query('SELECT * FROM comments WHERE id = ?', [id]))[0] || null;
+}
+export async function updateCommentBody(id, body) {
+  await execute('UPDATE comments SET body = ? WHERE id = ?', [body, id]);
+  return findCommentById(id);
+}
 export async function setCommentHidden(id, hidden) {
   await execute('UPDATE comments SET is_hidden = ? WHERE id = ?', [hidden ? 1 : 0, id]);
 }
+export async function deleteComment(id) { await execute('DELETE FROM comments WHERE id = ?', [id]); }
 
 // community verification + flags -------------------------------------------
 export async function upsertVerification(issueId, userId, stillThere) {

@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS categories (
   icon TEXT,
   color TEXT NOT NULL DEFAULT '#666666',
   severity_default INTEGER NOT NULL DEFAULT 3,
+  severity_base INTEGER,
+  keywords TEXT,
   sla_hours INTEGER NOT NULL DEFAULT 72,
   responsible_department_id TEXT REFERENCES departments(id),
   created_at TEXT NOT NULL
@@ -78,6 +80,9 @@ CREATE TABLE IF NOT EXISTS issues (
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   resolved_at TEXT,
+  citizen_confirmed_at TEXT,
+  reopen_count INTEGER NOT NULL DEFAULT 0,
+  is_hidden INTEGER NOT NULL DEFAULT 0,
   sla_due_at TEXT
 );
 

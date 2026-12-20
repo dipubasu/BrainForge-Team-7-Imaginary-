@@ -3,7 +3,7 @@ import { newId, nowIso } from '../utils/http.js';
 
 const pub = (u) => u && ({
   id: u.id, name: u.name, email: u.email, phone: u.phone, role: u.role,
-  department_id: u.department_id, points: u.points,
+  department_id: u.department_id, points: u.points, is_active: u.is_active === undefined ? true : Boolean(u.is_active),
   badges: JSON.parse(u.badges || '[]'), created_at: u.created_at,
 });
 export const toPublic = pub;
@@ -31,6 +31,12 @@ export async function list({ role = null, departmentId = null, limit = 100, offs
   if (departmentId) { where.push('department_id = ?'); params.push(departmentId); }
   const sql = `SELECT * FROM users ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY created_at ASC LIMIT ? OFFSET ?`;
   return (await query(sql, [...params, limit, offset])).map(pub);
+}
+export async function updatePassword(userId, passwordHash) {
+  await execute('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?', [passwordHash, nowIso(), userId]);
+}
+export async function setActive(userId, active) {
+  await execute('UPDATE users SET is_active = ?, updated_at = ? WHERE id = ?', [active ? 1 : 0, nowIso(), userId]);
 }
 export async function addPoints(userId, points) {
   await execute('UPDATE users SET points = points + ?, updated_at = ? WHERE id = ?', [points, nowIso(), userId]);

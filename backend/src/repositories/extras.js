@@ -132,3 +132,27 @@ export async function addVoiceNote({ issueId = null, userId, transcript }) {
     [id, issueId, userId, transcript, nowIso()]);
   return id;
 }
+
+// --- Update/delete CRUD (Phase 4) -------------------------------------------
+async function updateRow(table, id, fields) {
+  const cols = Object.keys(fields);
+  if (cols.length) await execute(`UPDATE ${table} SET ${cols.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`, [...cols.map((c) => fields[c]), id]);
+}
+export async function getAnnouncementById(id) { return (await query('SELECT * FROM announcements WHERE id = ?', [id]))[0] || null; }
+export async function updateAnnouncement(id, fields) { await updateRow('announcements', id, fields); return getAnnouncementById(id); }
+export async function deleteAnnouncement(id) { await execute('DELETE FROM announcements WHERE id = ?', [id]); }
+
+export async function getMaintenanceById(id) { return (await query('SELECT * FROM maintenance_schedules WHERE id = ?', [id]))[0] || null; }
+export async function updateMaintenance(id, fields) { await updateRow('maintenance_schedules', id, fields); return getMaintenanceById(id); }
+export async function deleteMaintenance(id) { await execute('DELETE FROM maintenance_schedules WHERE id = ?', [id]); }
+
+export async function getQrById(id) { return (await query('SELECT * FROM qr_locations WHERE id = ?', [id]))[0] || null; }
+export async function updateQrLocation(id, fields) { await updateRow('qr_locations', id, fields); return getQrById(id); }
+export async function deleteQrLocation(id) { await execute('DELETE FROM qr_locations WHERE id = ?', [id]); }
+
+export async function getTripById(id) { return (await query('SELECT * FROM trips WHERE id = ?', [id]))[0] || null; }
+export async function updateTrip(id, fields) { await updateRow('trips', id, fields); return getTripById(id); }
+export async function deleteTrip(id) {
+  await execute('DELETE FROM trip_stops WHERE trip_id = ?', [id]);
+  await execute('DELETE FROM trips WHERE id = ?', [id]);
+}

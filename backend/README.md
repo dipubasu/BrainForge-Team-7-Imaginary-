@@ -46,36 +46,28 @@ the `outbox` table and replayed on startup, every 30 s, via
 
 ## API docs & Postman
 
-- **Swagger UI:** http://localhost:4000/api-docs — OpenAPI JSON at `/api-docs/openapi.json`
-  (85 operations). Generate with `npm run generate:openapi`.
+- **Swagger UI:** http://localhost:4000/api-docs - OpenAPI JSON at `/api-docs/openapi.json` (111 operations / 84 paths). Regenerate with `npm run generate:openapi`.
 - **Postman:** import both files from `postman/`:
-  - `NagarSetu.postman_collection.json` — 89 requests covering all 85 routes
-  - `NagarSetu.postman_environment.json` — `base_url` + token variables (no secrets)
+  - `NagarSetu.postman_collection.json` - 115 requests covering the current API
+  - `NagarSetu.postman_environment.json` - `base_url` + token/id variables (no secrets)
 
-Run order in Postman: server + seeds → three **Login** requests (tokens auto-save) →
-**Categories/Departments** (ids auto-save) → **Create issue** (`issue_id` auto-saves) →
-**Workflow** folder (verify → assign → start → resolve with photo) → **Confirm**.
+Run order in Postman: server + seeds -> three **Login** requests (tokens auto-save) -> **Categories/Departments** (ids auto-save) -> **Create issue** (`issue_id` auto-saves) -> **Workflow** folder (verify -> assign -> start -> resolve with photo) -> **Confirm**.
 Regenerate after API changes: `node postman/generate-collection.mjs` then `npm run generate:openapi`.
 
-## API summary (85 routes)
+## API summary
 
-- `POST /api/auth/register|login`, `GET /api/auth/me`, simulated OTP (`/otp/request|verify`)
-- Users (admin-managed): `POST|GET /api/users`, `GET /api/users/leaderboard|badges`, `GET|PATCH /api/users/:id`
-- Meta: `GET /api/categories|departments|wards`, `POST /api/feedback`
+- `POST /api/auth/register|login|refresh|logout|change-password|forgot-password|reset-password`, `GET /api/auth/me`, simulated OTP (`/otp/request|verify`). OTP is **SIMULATED** for the hackathon (no real SMS/email; non-production may return `dev_code`).
+- Users (admin-managed): `POST|GET /api/users`, `GET /api/users/leaderboard|badges`, `GET|PATCH|DELETE /api/users/:id` (DELETE = deactivate `is_active=false`, never hard-delete users with reports).
+- Meta: `GET|POST|PATCH|DELETE /api/categories|departments|wards` (admin CRUD; department delete blocked when assigned issues exist), `POST /api/feedback`.
 - Geo lookup: `GET /api/geo/search`, `GET /api/geo/reverse`
 - **Geo hierarchy:** `GET /api/geo/divisions|districts|upazilas|unions|post-offices|tree`
-- Issues: `POST /api/issues` (multipart; photo → ~10–20 KB WebP via sharp; duplicate → `409`
-  with candidates unless `force=true`), `POST /api/issues/check-duplicate`,
-  `GET /api/issues` (filters/bbox/`sort=priority|support`), `GET|PATCH /api/issues/:id`
-  (timeline, comments, photos, community verification, nearby, priority explainer)
-- Workflow: `verify | assign | start | resolve | confirm | reopen | status`, `after-photo`,
-  `support` (POST/DELETE), `follow`, `directions` (OSRM)
-- Comments + admin hide, community verification, issue flags
+- Issues: `POST /api/issues` (multipart; photo -> ~10-20 KB WebP via sharp; duplicate -> `409` with candidates unless `force=true`), `POST /api/issues/check-duplicate`, `GET /api/issues` (filters/bbox/`sort=priority|support`), `GET|PATCH|DELETE /api/issues/:id` (DELETE = admin soft-hide: `is_hidden`, history/audit preserved, hidden from public lists/map/detail). Detail includes timeline, comments, photos, community verification, nearby, priority explainer.
+- Workflow: `verify | assign | start | resolve | confirm | reopen | status`, `after-photo`, `support` (POST/DELETE), `follow`, `directions` (OSRM)
+- Comments: list/add, `PATCH|DELETE /api/issues/comments/:commentId` (owner can edit/delete own; admin can hide/edit/delete), admin hide endpoint kept for moderation.
 - Notifications: list, unread count, mark read/all, area subscriptions
-- Admin: `dashboard | queue | red-zones | hotspots | scoreboard | recurring | audit-logs | flags |
-  db-status`, `simulate-day` demo burst, `outbox/replay`, announcements, emergency alerts,
-  maintenance schedules, QR locations (`GET /api/admin/qr/:code`), trips, settings
+- Admin: `dashboard | queue | red-zones | hotspots | scoreboard | recurring | audit-logs | flags | db-status`, `simulate-day` demo burst, `outbox/replay`, announcements, emergency alerts, maintenance schedules, QR locations (`GET /api/admin/qr/:code`), trips, settings. Announcements/maintenance/QR locations/trips support `POST|GET|PATCH|DELETE` (department may update own maintenance/trips).
 - Stats aliases: `/api/stats/dashboard|scoreboard|red-zones|hotspots|recurring`
+- Health: `GET /api/health` reports `activeDatabase`, `fallbackMode`, circuit-breaker state, and `pendingOutbox` count.
 
 Access rules: guests see approximate pins (~100 m) and no reporter ids; department
 users only see their department's work; only the reporter can confirm/reopen;

@@ -8,6 +8,78 @@ import { config } from './env.js';
 const schemaSql = fs.readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8');
 const nowIso = () => new Date().toISOString();
 
+/* --- Transient-error retry + circuit breaker (Phase 1) ------------------- */
+const TRANSIENT_CODES = new Set([
+  'ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'ENOTFOUND', 'EAI_AGAIN', 'EPIPE',
+  '08000', '08001', '08003', '08004', '08006', '08007', '57P01', '57P02', '57P03', '53300',
+]);
+export function isTransientDbError(e) {
+  if (!e) return false;
+  if (TRANSIENT_CODES.has(e.code)) return true;
+  return /connection (timeout|terminated|closed|refused)|timeout expired|server closed|terminating connection|connection terminated unexpectedly|client has encountered a connection error/i.test(e.message || '');
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Retry only transient connection errors: max 2 retries, 150ms/450ms backoff. */
+export async function withTransientRetry(fn) {
+  let lastErr;
+  for (let attempt = 0; attempt <= 2; attempt++) {
+    try { return await fn(attempt); } catch (e) {
+      lastErr = e;
+      if (!isTransientDbError(e) || attempt === 2) throw e;
+      await sleep(150 * 3 ** attempt);
+    }
+  }
+  throw lastErr;
+}
+const breaker = {
+  failures: 0,
+  openUntil: 0,
+  threshold: 3,
+  cooldownMs: Number(process.env.PG_BREAKER_COOLDOWN_MS || 15000),
+};
+function breakerState() {
+  if (Date.now() < breaker.openUntil) return 'open';
+  return breaker.failures >= breaker.threshold ? 'half-open' : 'closed';
+}
+function recordPgSuccess() { breaker.failures = 0; breaker.openUntil = 0; pgAvailable = true; }
+function recordPgFailure() {
+  breaker.failures++;
+  if (breaker.failures >= breaker.threshold) {
+    breaker.openUntil = Date.now() + breaker.cooldownMs;
+    pgAvailable = false;
+    if (primaryName === 'postgres') {
+      console.warn('[db] circuit breaker OPEN — switching primary to SQLite mirror');
+      primaryName = 'sqlite';
+    }
+  }
+}
+
+/* Column migrations for DBs created before a column existed (idempotent). */
+const COLUMN_MIGRATIONS = [
+  ['issues', 'citizen_confirmed_at', 'TEXT'],
+  ['issues', 'reopen_count', 'INTEGER NOT NULL DEFAULT 0'],
+  ['issues', 'is_hidden', 'INTEGER NOT NULL DEFAULT 0'],
+  ['users', 'is_active', 'INTEGER NOT NULL DEFAULT 1'],
+  ['categories', 'severity_base', 'INTEGER'],
+  ['categories', 'keywords', 'TEXT'],
+];
+function sqliteMigrations(db) {
+  for (const [table, column, def] of COLUMN_MIGRATIONS) {
+    const cols = db.prepare(`PRAGMA table_info(${table})`).all().map((r) => r.name);
+    if (cols.length && !cols.includes(column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${def}`);
+  }
+}
+async function pgMigrations(client) {
+  for (const [table, column, def] of COLUMN_MIGRATIONS) {
+    const rows = (await client.queryOnce(
+      "SELECT COUNT(*) AS n FROM information_schema.columns WHERE table_schema = ? AND table_name = ? AND column_name = ?",
+      [DB_SCHEMA, table, column])).rows;
+    if (Number(rows[0]?.n || 0) === 0) {
+      await client.queryOnce(`ALTER TABLE ${table} ADD COLUMN ${column} ${def}`);
+    }
+  }
+}
+
 class SqliteClient {
   constructor(file) {
     this.name = 'sqlite';
@@ -15,6 +87,7 @@ class SqliteClient {
     this.db = new DatabaseSync(file);
     this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;');
     this.db.exec(schemaSql);
+    sqliteMigrations(this.db);
   }
   async query(sql, params = []) {
     const stmt = this.db.prepare(sql);
@@ -41,16 +114,20 @@ class PgClient {
       // Separate schema from other projects on the same Supabase instance (spec).
       ...(DB_SCHEMA ? { options: `-c search_path=${DB_SCHEMA},public` } : {}),
       max: 10,
-      connectionTimeoutMillis: 5000,
-      idleTimeoutMillis: 10000,
+      keepAlive: true,
+      connectionTimeoutMillis: 2500,
+      idleTimeoutMillis: 30000,
     });
     this.pool.on('error', () => {}); // idle-client errors must not crash the server
   }
-  async query(sql, params = []) {
+  async queryOnce(sql, params = []) {
     let i = 0;
     const text = sql.replace(/\?/g, () => `$${++i}`);
     const r = await this.pool.query(text, params);
     return { rows: r.rows, rowCount: r.rowCount };
+  }
+  async query(sql, params = []) {
+    return withTransientRetry(() => this.queryOnce(sql, params));
   }
   async init() {
     // Create the schema first (search_path may point at a schema that does not exist yet).
@@ -58,7 +135,7 @@ class PgClient {
       connectionString: this.url,
       ...(/supabase\.co|pooler\.supabase\.com/.test(this.url) && !/sslmode=disable/.test(this.url)
         ? { ssl: { rejectUnauthorized: false } } : {}),
-      connectionTimeoutMillis: 5000,
+      connectionTimeoutMillis: 2500,
     });
     try {
       await ddl.connect();
@@ -68,6 +145,7 @@ class PgClient {
     }
     await this.query('SELECT 1');
     await this.pool.query(schemaSql);
+    await pgMigrations(this);
   }
   async close() { await this.pool.end().catch(() => {}); }
 }
@@ -86,9 +164,10 @@ export async function initDb() {
       await pgClient.init();
       pgAvailable = true;
     } catch (e) {
+      // Keep the pool object: writes queue into outbox and recovery probes can
+      // succeed later without a restart (previously the client was discarded).
       console.warn(`[db] PostgreSQL unavailable (${e.message}) — using SQLite`);
-      await pgClient.close().catch(() => {});
-      pgClient = null;
+      pgAvailable = false;
     }
   }
   primaryName = config.dbMode === 'postgres' && pgAvailable ? 'postgres'
@@ -106,28 +185,54 @@ const mirrorName = () => (primaryName === 'postgres' ? 'sqlite' : pgAvailable ||
 export function getDbStatus() {
   return {
     primary: primaryName,
+    activeDatabase: primaryName,
+    fallbackMode: primaryName === 'sqlite' && Boolean(config.databaseUrl && config.dbMode !== 'sqlite'),
     mirror: mirrorName(),
     postgresAvailable: pgAvailable,
     sqliteAvailable: Boolean(sqlite),
+    circuitBreaker: {
+      state: breakerState(),
+      consecutiveFailures: breaker.failures,
+      threshold: breaker.threshold,
+      cooldownMs: breaker.cooldownMs,
+      retryAt: breaker.openUntil ? new Date(breaker.openUntil).toISOString() : null,
+    },
   };
 }
 
 async function pgHealthy() {
   if (!pgClient) return false;
-  try { await pgClient.query('SELECT 1'); return true; }
+  try { await pgClient.queryOnce('SELECT 1'); return true; }
   catch { return false; }
 }
 
-/** Read from the primary; fail over to SQLite if PostgreSQL drops. */
+/** Half-open probe: after breaker cooldown, test PostgreSQL once and switch back if healthy. */
+async function maybeRecover() {
+  if (primaryName !== 'sqlite' || !pgClient || config.dbMode === 'sqlite') return;
+  if (Date.now() < breaker.openUntil) return;
+  if (breaker.failures < breaker.threshold && pgAvailable) return;
+  if (await pgHealthy()) {
+    console.log('[db] PostgreSQL healthy again — switching primary back to PostgreSQL');
+    primaryName = 'postgres';
+    recordPgSuccess();
+    replayOutbox().catch(() => {});
+  } else {
+    recordPgFailure();
+  }
+}
+
+/** Read from the primary; on transient PostgreSQL failure serve from the SQLite mirror. */
 export async function query(sql, params = []) {
+  await maybeRecover();
   try {
-    return (await primary().query(sql, params)).rows;
+    const r = await primary().query(sql, params);
+    if (primaryName === 'postgres') recordPgSuccess();
+    return r.rows;
   } catch (e) {
-    if (primaryName === 'postgres' && !(await pgHealthy())) {
-      console.warn('[db] PostgreSQL lost — failing over to SQLite:', e.message);
-      pgAvailable = false;
-      primaryName = 'sqlite';
-      return (await sqlite.query(sql, params)).rows;
+    if (primaryName === 'postgres' && isTransientDbError(e)) {
+      console.warn('[db] PostgreSQL transient failure on read — serving from SQLite:', e.message);
+      recordPgFailure();
+      if (sqlite) return (await sqlite.query(sql, params)).rows;
     }
     throw e;
   }
@@ -140,14 +245,15 @@ export async function query(sql, params = []) {
  * (used for outbox rows themselves).
  */
 export async function execute(sql, params = [], opts = {}) {
+  await maybeRecover();
   let result;
   try {
     result = await primary().query(sql, params);
+    if (primaryName === 'postgres') recordPgSuccess();
   } catch (e) {
-    if (primaryName === 'postgres' && !(await pgHealthy())) {
-      console.warn('[db] PostgreSQL lost on write — failing over to SQLite:', e.message);
-      pgAvailable = false;
-      primaryName = 'sqlite';
+    if (primaryName === 'postgres' && isTransientDbError(e)) {
+      console.warn('[db] PostgreSQL transient failure on write — writing to SQLite + outbox:', e.message);
+      recordPgFailure();
       result = await sqlite.query(sql, params);
       await queueOutbox('postgres', sql, params, e.message);
       return result.rows;
@@ -160,9 +266,10 @@ export async function execute(sql, params = [], opts = {}) {
     if (target && targetClient) {
       try {
         await targetClient.query(sql, params);
-        pgAvailable = target === 'postgres' ? true : pgAvailable;
+        if (target === 'postgres') recordPgSuccess();
       } catch (e) {
-        if (target === 'postgres') pgAvailable = false;
+        if (target === 'postgres' && isTransientDbError(e)) recordPgFailure();
+        else if (target === 'postgres') pgAvailable = false;
         await queueOutbox(target, sql, params, e.message);
       }
     }
@@ -171,8 +278,11 @@ export async function execute(sql, params = [], opts = {}) {
 }
 
 async function queueOutbox(target, sql, params, error) {
+  // Outbox rows headed for PostgreSQL are stored in SQLite (always writable);
+  // rows headed for SQLite are stored in the primary (PostgreSQL) so replay can see them.
+  const store = target === 'postgres' && sqlite ? sqlite : primary();
   try {
-    await primary().query(
+    await store.query(
       'INSERT INTO outbox (id, target, sql_text, params_json, status, attempts, last_error, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       [randomUUID(), target, sql, JSON.stringify(params), 'pending', 0, String(error).slice(0, 500), nowIso()],
     );
@@ -201,9 +311,10 @@ export async function replayOutbox() {
         await source.query(
           "UPDATE outbox SET status='processed', attempts=attempts+1, processed_at=? WHERE id=?",
           [nowIso(), row.id]);
-        if (targetName === 'postgres') pgAvailable = true;
+        if (targetName === 'postgres') recordPgSuccess();
         applied++;
       } catch (e) {
+        if (targetName === 'postgres' && isTransientDbError(e)) recordPgFailure();
         await source.query('UPDATE outbox SET attempts=attempts+1, last_error=? WHERE id=?',
           [String(e.message).slice(0, 500), row.id]).catch(() => {});
       }

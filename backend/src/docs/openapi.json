@@ -167,20 +167,116 @@
         ]
       }
     },
-    "/api/auth/otp/request": {
+    "/api/auth/refresh": {
       "post": {
         "tags": [
           "Auth"
         ],
-        "summary": "OTP request (simulated)",
-        "operationId": "OTPrequestsimulated5",
+        "summary": "Refresh token (rotate)",
+        "operationId": "Refreshtokenrotate5",
         "parameters": [],
         "responses": {
           "default": {
             "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
           }
         },
-        "description": "Non-production responses include dev_code.",
+        "description": "Returns a new access token + rotated refresh token. Old refresh token is rejected after use.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "refresh_token": "{{refresh_token}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Logout (revoke refresh token)",
+        "operationId": "Logoutrevokerefreshtoken6",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "refresh_token": "{{refresh_token}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/change-password": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Change password (logged in)",
+        "operationId": "Changepasswordloggedin7",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "current_password": "Demo@1234",
+                "new_password": "NewDemo@1234"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/otp/request": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "OTP request (SIMULATED - no SMS/email)",
+        "operationId": "OTPrequestSIMULATEDnoSMSemail8",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "description": "SIMULATED for hackathon: no real SMS/email is sent. Non-production responses include dev_code.",
         "requestBody": {
           "required": true,
           "content": {
@@ -201,14 +297,15 @@
         "tags": [
           "Auth"
         ],
-        "summary": "OTP verify (simulated)",
-        "operationId": "OTPverifysimulated6",
+        "summary": "OTP verify (SIMULATED)",
+        "operationId": "OTPverifySIMULATED9",
         "parameters": [],
         "responses": {
           "default": {
             "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
           }
         },
+        "description": "SIMULATED for hackathon.",
         "requestBody": {
           "required": true,
           "content": {
@@ -225,13 +322,73 @@
         }
       }
     },
+    "/api/auth/forgot-password": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Forgot password (SIMULATED OTP)",
+        "operationId": "ForgotpasswordSIMULATEDOTP10",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "description": "SIMULATED for hackathon: issues OTP for reset_password purpose; no real SMS/email.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "phone_or_email": "citizen@nagarsetu.demo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Reset password (SIMULATED OTP)",
+        "operationId": "ResetpasswordSIMULATEDOTP11",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "description": "SIMULATED for hackathon: verify OTP then set new password and revoke refresh tokens.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "phone_or_email": "citizen@nagarsetu.demo",
+                "code": "123456",
+                "new_password": "Reset@1234"
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/users": {
       "post": {
         "tags": [
           "Users (Admin)"
         ],
         "summary": "Create user (admin/department)",
-        "operationId": "Createuseradmindepartment7",
+        "operationId": "Createuseradmindepartment12",
         "parameters": [],
         "responses": {
           "default": {
@@ -266,7 +423,7 @@
           "Users (Admin)"
         ],
         "summary": "List users",
-        "operationId": "Listusers8",
+        "operationId": "Listusers13",
         "parameters": [
           {
             "name": "role",
@@ -305,7 +462,7 @@
           "Users (Admin)"
         ],
         "summary": "Citizen leaderboard",
-        "operationId": "Citizenleaderboard9",
+        "operationId": "Citizenleaderboard14",
         "parameters": [
           {
             "name": "limit",
@@ -335,7 +492,7 @@
           "Users (Admin)"
         ],
         "summary": "List badges",
-        "operationId": "Listbadges10",
+        "operationId": "Listbadges15",
         "parameters": [],
         "responses": {
           "default": {
@@ -355,7 +512,7 @@
           "Users (Admin)"
         ],
         "summary": "Get user by id",
-        "operationId": "Getuserbyid11",
+        "operationId": "Getuserbyid16",
         "parameters": [
           {
             "name": "user_id",
@@ -382,7 +539,7 @@
           "Users (Admin)"
         ],
         "summary": "Update user (admin)",
-        "operationId": "Updateuseradmin12",
+        "operationId": "Updateuseradmin17",
         "parameters": [
           {
             "name": "user_id",
@@ -416,6 +573,34 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "Users (Admin)"
+        ],
+        "summary": "Deactivate user (admin, soft)",
+        "operationId": "Deactivateuseradminsoft18",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Deactivates (is_active=false). Never hard-deletes users with reports."
       }
     },
     "/api/categories": {
@@ -424,13 +609,123 @@
           "Meta & Geo"
         ],
         "summary": "Categories",
-        "operationId": "Categories13",
+        "operationId": "Categories19",
         "parameters": [],
         "responses": {
           "default": {
             "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Create category (admin)",
+        "operationId": "Createcategoryadmin20",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "New Category",
+                "severity_base": 14,
+                "sla_hours": 48,
+                "icon": "alert",
+                "keywords": [
+                  "sample"
+                ],
+                "responsible_department_id": "{{department_id}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/categories/{category_id}": {
+      "patch": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Update category (admin)",
+        "operationId": "Updatecategoryadmin21",
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "sla_hours": 72,
+                "keywords": [
+                  "updated"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Delete category (admin)",
+        "operationId": "Deletecategoryadmin22",
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/departments": {
@@ -439,13 +734,114 @@
           "Meta & Geo"
         ],
         "summary": "Departments",
-        "operationId": "Departments14",
+        "operationId": "Departments23",
         "parameters": [],
         "responses": {
           "default": {
             "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Create department (admin)",
+        "operationId": "Createdepartmentadmin24",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "New Department",
+                "ward_coverage": "Ward 1, Ward 2"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/departments/{department_id}": {
+      "patch": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Update department (admin)",
+        "operationId": "Updatedepartmentadmin25",
+        "parameters": [
+          {
+            "name": "department_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "ward_coverage": "Ward 9"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Delete department (admin)",
+        "operationId": "Deletedepartmentadmin26",
+        "parameters": [
+          {
+            "name": "department_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/wards": {
@@ -454,13 +850,140 @@
           "Meta & Geo"
         ],
         "summary": "Wards",
-        "operationId": "Wards15",
+        "operationId": "Wards27",
         "parameters": [],
         "responses": {
           "default": {
             "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Create ward (admin)",
+        "operationId": "Createwardadmin28",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "New Ward",
+                "boundary_geojson": {
+                  "type": "Polygon",
+                  "coordinates": [
+                    [
+                      [
+                        90.1,
+                        23.1
+                      ],
+                      [
+                        90.2,
+                        23.1
+                      ],
+                      [
+                        90.2,
+                        23.2
+                      ],
+                      [
+                        90.1,
+                        23.2
+                      ],
+                      [
+                        90.1,
+                        23.1
+                      ]
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wards/{ward_id}": {
+      "patch": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Update ward (admin)",
+        "operationId": "Updatewardadmin29",
+        "parameters": [
+          {
+            "name": "ward_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "cleanliness_score": 80
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Meta & Geo"
+        ],
+        "summary": "Delete ward (admin)",
+        "operationId": "Deletewardadmin30",
+        "parameters": [
+          {
+            "name": "ward_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/geo/search": {
@@ -469,7 +992,7 @@
           "Meta & Geo"
         ],
         "summary": "Area search",
-        "operationId": "Areasearch16",
+        "operationId": "Areasearch31",
         "parameters": [
           {
             "name": "q",
@@ -494,7 +1017,7 @@
           "Meta & Geo"
         ],
         "summary": "Reverse geocode + ward",
-        "operationId": "Reversegeocodeward17",
+        "operationId": "Reversegeocodeward32",
         "parameters": [
           {
             "name": "lat",
@@ -528,7 +1051,7 @@
           "Meta & Geo"
         ],
         "summary": "Geo divisions (root)",
-        "operationId": "Geodivisionsroot18",
+        "operationId": "Geodivisionsroot33",
         "parameters": [],
         "responses": {
           "default": {
@@ -543,7 +1066,7 @@
           "Meta & Geo"
         ],
         "summary": "Geo districts of Chattogram",
-        "operationId": "GeodistrictsofChattogram19",
+        "operationId": "GeodistrictsofChattogram34",
         "parameters": [
           {
             "name": "division_slug",
@@ -568,7 +1091,7 @@
           "Meta & Geo"
         ],
         "summary": "Geo upazilas of a district",
-        "operationId": "Geoupazilasofadistrict20",
+        "operationId": "Geoupazilasofadistrict35",
         "parameters": [
           {
             "name": "district_slug",
@@ -593,7 +1116,7 @@
           "Meta & Geo"
         ],
         "summary": "Geo unions of an upazila",
-        "operationId": "Geounionsofanupazila21",
+        "operationId": "Geounionsofanupazila36",
         "parameters": [
           {
             "name": "upazila_slug",
@@ -618,7 +1141,7 @@
           "Meta & Geo"
         ],
         "summary": "Geo post offices of a district",
-        "operationId": "Geopostofficesofadistrict22",
+        "operationId": "Geopostofficesofadistrict37",
         "parameters": [
           {
             "name": "district_slug",
@@ -643,7 +1166,7 @@
           "Meta & Geo"
         ],
         "summary": "Geo full tree division>district>upazila>union/postoffice",
-        "operationId": "Geofulltreedivisiondistrictupazilaunionpostoffice23",
+        "operationId": "Geofulltreedivisiondistrictupazilaunionpostoffice38",
         "parameters": [],
         "responses": {
           "default": {
@@ -658,7 +1181,7 @@
           "Meta & Geo"
         ],
         "summary": "Suggest category from text",
-        "operationId": "Suggestcategoryfromtext24",
+        "operationId": "Suggestcategoryfromtext39",
         "parameters": [
           {
             "name": "text",
@@ -683,7 +1206,7 @@
           "Meta & Geo"
         ],
         "summary": "Send feedback",
-        "operationId": "Sendfeedback25",
+        "operationId": "Sendfeedback40",
         "parameters": [],
         "responses": {
           "default": {
@@ -718,7 +1241,7 @@
           "Issues - Citizen"
         ],
         "summary": "Check duplicate (before submit)",
-        "operationId": "Checkduplicatebeforesubmit26",
+        "operationId": "Checkduplicatebeforesubmit41",
         "parameters": [],
         "responses": {
           "default": {
@@ -754,7 +1277,7 @@
           "Issues - Citizen"
         ],
         "summary": "Create issue (photo -> WebP)",
-        "operationId": "CreateissuephotoWebP27",
+        "operationId": "CreateissuephotoWebP42",
         "parameters": [],
         "responses": {
           "default": {
@@ -832,7 +1355,7 @@
           "Issues - Citizen"
         ],
         "summary": "List issues (filtered)",
-        "operationId": "Listissuesfiltered28",
+        "operationId": "Listissuesfiltered43",
         "parameters": [
           {
             "name": "status",
@@ -880,7 +1403,7 @@
           "Issues - Citizen"
         ],
         "summary": "Issue detail + timeline",
-        "operationId": "Issuedetailtimeline29",
+        "operationId": "Issuedetailtimeline44",
         "parameters": [
           {
             "name": "issue_id",
@@ -907,7 +1430,7 @@
           "Issues - Citizen"
         ],
         "summary": "Edit issue (reporter, before verification)",
-        "operationId": "Editissuereporterbeforeverification30",
+        "operationId": "Editissuereporterbeforeverification45",
         "parameters": [
           {
             "name": "issue_id",
@@ -948,6 +1471,34 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "Issues - Citizen"
+        ],
+        "summary": "Delete issue (admin, soft hide)",
+        "operationId": "Deleteissueadminsofthide46",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Soft delete: sets is_hidden, keeps history/audit. Hidden issues leave public lists/map."
       }
     },
     "/api/issues/{issue_id}/support": {
@@ -956,7 +1507,7 @@
           "Issues - Citizen"
         ],
         "summary": "Support issue",
-        "operationId": "Supportissue31",
+        "operationId": "Supportissue47",
         "parameters": [
           {
             "name": "issue_id",
@@ -994,7 +1545,7 @@
           "Issues - Citizen"
         ],
         "summary": "Remove support",
-        "operationId": "Removesupport32",
+        "operationId": "Removesupport48",
         "parameters": [
           {
             "name": "issue_id",
@@ -1023,7 +1574,7 @@
           "Issues - Citizen"
         ],
         "summary": "Follow issue",
-        "operationId": "Followissue33",
+        "operationId": "Followissue49",
         "parameters": [
           {
             "name": "issue_id",
@@ -1063,7 +1614,7 @@
           "Issues - Citizen"
         ],
         "summary": "Confirm resolved (reporter)",
-        "operationId": "Confirmresolvedreporter34",
+        "operationId": "Confirmresolvedreporter50",
         "parameters": [
           {
             "name": "issue_id",
@@ -1103,7 +1654,7 @@
           "Issues - Citizen"
         ],
         "summary": "Reopen with reason (reporter)",
-        "operationId": "Reopenwithreasonreporter35",
+        "operationId": "Reopenwithreasonreporter51",
         "parameters": [
           {
             "name": "issue_id",
@@ -1145,7 +1696,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Verify (admin)",
-        "operationId": "Verifyadmin36",
+        "operationId": "Verifyadmin52",
         "parameters": [
           {
             "name": "issue_id",
@@ -1185,7 +1736,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Assign to suggested department (admin)",
-        "operationId": "Assigntosuggesteddepartmentadmin37",
+        "operationId": "Assigntosuggesteddepartmentadmin53",
         "parameters": [
           {
             "name": "issue_id",
@@ -1226,7 +1777,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Start work (department)",
-        "operationId": "Startworkdepartment38",
+        "operationId": "Startworkdepartment54",
         "parameters": [
           {
             "name": "issue_id",
@@ -1266,7 +1817,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Resolve with after-photo (department)",
-        "operationId": "Resolvewithafterphotodepartment39",
+        "operationId": "Resolvewithafterphotodepartment55",
         "parameters": [
           {
             "name": "issue_id",
@@ -1316,7 +1867,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Generic status change",
-        "operationId": "Genericstatuschange40",
+        "operationId": "Genericstatuschange56",
         "parameters": [
           {
             "name": "issue_id",
@@ -1359,7 +1910,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Upload after-photo only",
-        "operationId": "Uploadafterphotoonly41",
+        "operationId": "Uploadafterphotoonly57",
         "parameters": [
           {
             "name": "issue_id",
@@ -1405,7 +1956,7 @@
           "Issues - Workflow (Admin/Department)"
         ],
         "summary": "Directions to spot (OSRM)",
-        "operationId": "DirectionstospotOSRM42",
+        "operationId": "DirectionstospotOSRM58",
         "parameters": [
           {
             "name": "issue_id",
@@ -1452,7 +2003,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "List comments",
-        "operationId": "Listcomments43",
+        "operationId": "Listcomments59",
         "parameters": [
           {
             "name": "issue_id",
@@ -1474,7 +2025,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "Add comment",
-        "operationId": "Addcomment44",
+        "operationId": "Addcomment60",
         "parameters": [
           {
             "name": "issue_id",
@@ -1510,13 +2061,82 @@
         }
       }
     },
+    "/api/issues/comments/{comment_id}": {
+      "patch": {
+        "tags": [
+          "Comments, Community & Flags"
+        ],
+        "summary": "Edit own comment (owner/admin)",
+        "operationId": "Editowncommentowneradmin61",
+        "parameters": [
+          {
+            "name": "comment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "body": "Edited comment text"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Comments, Community & Flags"
+        ],
+        "summary": "Delete comment (owner/admin)",
+        "operationId": "Deletecommentowneradmin62",
+        "parameters": [
+          {
+            "name": "comment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/issues/comments/{comment_id}/hide": {
       "patch": {
         "tags": [
           "Comments, Community & Flags"
         ],
         "summary": "Hide comment (admin moderation)",
-        "operationId": "Hidecommentadminmoderation45",
+        "operationId": "Hidecommentadminmoderation63",
         "parameters": [
           {
             "name": "comment_id",
@@ -1558,7 +2178,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "Community verification: still there",
-        "operationId": "Communityverificationstillthere46",
+        "operationId": "Communityverificationstillthere64",
         "parameters": [
           {
             "name": "issue_id",
@@ -1598,7 +2218,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "Get community verification",
-        "operationId": "Getcommunityverification47",
+        "operationId": "Getcommunityverification65",
         "parameters": [
           {
             "name": "issue_id",
@@ -1622,7 +2242,7 @@
           "Comments, Community & Flags"
         ],
         "summary": "Flag issue for admin",
-        "operationId": "Flagissueforadmin48",
+        "operationId": "Flagissueforadmin66",
         "parameters": [
           {
             "name": "issue_id",
@@ -1664,7 +2284,7 @@
           "Notifications"
         ],
         "summary": "My notifications",
-        "operationId": "Mynotifications49",
+        "operationId": "Mynotifications67",
         "parameters": [
           {
             "name": "limit",
@@ -1694,7 +2314,7 @@
           "Notifications"
         ],
         "summary": "Unread count",
-        "operationId": "Unreadcount50",
+        "operationId": "Unreadcount68",
         "parameters": [],
         "responses": {
           "default": {
@@ -1714,7 +2334,7 @@
           "Notifications"
         ],
         "summary": "Mark one read",
-        "operationId": "Markoneread51",
+        "operationId": "Markoneread69",
         "parameters": [
           {
             "name": "notification_id",
@@ -1754,7 +2374,7 @@
           "Notifications"
         ],
         "summary": "Mark all read",
-        "operationId": "Markallread52",
+        "operationId": "Markallread70",
         "parameters": [],
         "responses": {
           "default": {
@@ -1785,7 +2405,7 @@
           "Notifications"
         ],
         "summary": "Subscribe to area alerts",
-        "operationId": "Subscribetoareaalerts53",
+        "operationId": "Subscribetoareaalerts71",
         "parameters": [],
         "responses": {
           "default": {
@@ -1817,7 +2437,7 @@
           "Notifications"
         ],
         "summary": "List area subscriptions",
-        "operationId": "Listareasubscriptions54",
+        "operationId": "Listareasubscriptions72",
         "parameters": [],
         "responses": {
           "default": {
@@ -1837,7 +2457,7 @@
           "Notifications"
         ],
         "summary": "Delete area subscription",
-        "operationId": "Deleteareasubscription55",
+        "operationId": "Deleteareasubscription73",
         "parameters": [
           {
             "name": "subscription_id",
@@ -1866,7 +2486,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Dashboard counts + charts",
-        "operationId": "Dashboardcountscharts56",
+        "operationId": "Dashboardcountscharts74",
         "parameters": [],
         "responses": {
           "default": {
@@ -1886,7 +2506,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Priority queue",
-        "operationId": "Priorityqueue57",
+        "operationId": "Priorityqueue75",
         "parameters": [
           {
             "name": "status",
@@ -1925,7 +2545,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Red alert zones",
-        "operationId": "Redalertzones58",
+        "operationId": "Redalertzones76",
         "parameters": [],
         "responses": {
           "default": {
@@ -1940,7 +2560,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Hotspots",
-        "operationId": "Hotspots59",
+        "operationId": "Hotspots77",
         "parameters": [],
         "responses": {
           "default": {
@@ -1955,7 +2575,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Ward/department scoreboard",
-        "operationId": "Warddepartmentscoreboard60",
+        "operationId": "Warddepartmentscoreboard78",
         "parameters": [],
         "responses": {
           "default": {
@@ -1970,7 +2590,7 @@
           "Admin Dashboard & Analytics"
         ],
         "summary": "Recurring problems",
-        "operationId": "Recurringproblems61",
+        "operationId": "Recurringproblems79",
         "parameters": [],
         "responses": {
           "default": {
@@ -1990,7 +2610,7 @@
           "Admin Ops"
         ],
         "summary": "Simulate a day (demo burst)",
-        "operationId": "Simulateadaydemoburst62",
+        "operationId": "Simulateadaydemoburst80",
         "parameters": [],
         "responses": {
           "default": {
@@ -2023,7 +2643,7 @@
           "Admin Ops"
         ],
         "summary": "DB status + outbox pending",
-        "operationId": "DBstatusoutboxpending63",
+        "operationId": "DBstatusoutboxpending81",
         "parameters": [],
         "responses": {
           "default": {
@@ -2043,7 +2663,7 @@
           "Admin Ops"
         ],
         "summary": "Replay outbox now",
-        "operationId": "Replayoutboxnow64",
+        "operationId": "Replayoutboxnow82",
         "parameters": [],
         "responses": {
           "default": {
@@ -2074,7 +2694,7 @@
           "Admin Ops"
         ],
         "summary": "Audit logs",
-        "operationId": "Auditlogs65",
+        "operationId": "Auditlogs83",
         "parameters": [
           {
             "name": "limit",
@@ -2104,7 +2724,7 @@
           "Admin Ops"
         ],
         "summary": "Pending issue flags",
-        "operationId": "Pendingissueflags66",
+        "operationId": "Pendingissueflags84",
         "parameters": [
           {
             "name": "status",
@@ -2134,7 +2754,7 @@
           "Admin Ops"
         ],
         "summary": "Get settings",
-        "operationId": "Getsettings67",
+        "operationId": "Getsettings85",
         "parameters": [],
         "responses": {
           "default": {
@@ -2152,7 +2772,7 @@
           "Admin Ops"
         ],
         "summary": "Update setting",
-        "operationId": "Updatesetting68",
+        "operationId": "Updatesetting86",
         "parameters": [],
         "responses": {
           "default": {
@@ -2186,7 +2806,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create announcement (admin)",
-        "operationId": "Createannouncementadmin69",
+        "operationId": "Createannouncementadmin87",
         "parameters": [],
         "responses": {
           "default": {
@@ -2219,7 +2839,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List announcements",
-        "operationId": "Listannouncements70",
+        "operationId": "Listannouncements90",
         "parameters": [
           {
             "name": "ward",
@@ -2238,13 +2858,82 @@
         }
       }
     },
+    "/api/admin/announcements/{announcement_id}": {
+      "patch": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Update announcement (admin)",
+        "operationId": "Updateannouncementadmin88",
+        "parameters": [
+          {
+            "name": "announcement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "message": "Updated message"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Delete announcement (admin)",
+        "operationId": "Deleteannouncementadmin89",
+        "parameters": [
+          {
+            "name": "announcement_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/admin/emergency-alerts": {
       "post": {
         "tags": [
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create emergency alert (admin)",
-        "operationId": "Createemergencyalertadmin71",
+        "operationId": "Createemergencyalertadmin91",
         "parameters": [],
         "responses": {
           "default": {
@@ -2278,7 +2967,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List emergency alerts",
-        "operationId": "Listemergencyalerts72",
+        "operationId": "Listemergencyalerts92",
         "parameters": [],
         "responses": {
           "default": {
@@ -2293,7 +2982,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create maintenance schedule",
-        "operationId": "Createmaintenanceschedule73",
+        "operationId": "Createmaintenanceschedule93",
         "parameters": [],
         "responses": {
           "default": {
@@ -2328,7 +3017,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List maintenance schedules",
-        "operationId": "Listmaintenanceschedules74",
+        "operationId": "Listmaintenanceschedules96",
         "parameters": [],
         "responses": {
           "default": {
@@ -2337,13 +3026,82 @@
         }
       }
     },
+    "/api/admin/maintenance/{maintenance_id}": {
+      "patch": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Update maintenance schedule (dept own/admin)",
+        "operationId": "Updatemaintenancescheduledeptownadmin94",
+        "parameters": [
+          {
+            "name": "maintenance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "description": "Updated schedule"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Delete maintenance schedule (admin)",
+        "operationId": "Deletemaintenancescheduleadmin95",
+        "parameters": [
+          {
+            "name": "maintenance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/admin/qr-locations": {
       "post": {
         "tags": [
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create QR location (admin)",
-        "operationId": "CreateQRlocationadmin75",
+        "operationId": "CreateQRlocationadmin97",
         "parameters": [],
         "responses": {
           "default": {
@@ -2378,8 +3136,77 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List QR locations (admin)",
-        "operationId": "ListQRlocationsadmin76",
+        "operationId": "ListQRlocationsadmin100",
         "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/qr-locations/{qr_id}": {
+      "patch": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Update QR location (admin)",
+        "operationId": "UpdateQRlocationadmin98",
+        "parameters": [
+          {
+            "name": "qr_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Mirpur Market Gate Updated"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Delete QR location (admin)",
+        "operationId": "DeleteQRlocationadmin99",
+        "parameters": [
+          {
+            "name": "qr_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "default": {
             "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
@@ -2398,7 +3225,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Resolve QR code (scan -> prefill)",
-        "operationId": "ResolveQRcodescanprefill77",
+        "operationId": "ResolveQRcodescanprefill101",
         "parameters": [
           {
             "name": "qr_code",
@@ -2422,7 +3249,7 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "Create trip - group issues (admin)",
-        "operationId": "Createtripgroupissuesadmin78",
+        "operationId": "Createtripgroupissuesadmin102",
         "parameters": [],
         "responses": {
           "default": {
@@ -2457,8 +3284,77 @@
           "Announcements, Emergency, Maintenance, QR, Trips"
         ],
         "summary": "List trips (admin)",
-        "operationId": "Listtripsadmin79",
+        "operationId": "Listtripsadmin105",
         "parameters": [],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/trips/{trip_id}": {
+      "patch": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Update trip (admin/dept own)",
+        "operationId": "Updatetripadmindeptown103",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "status": "in_progress"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Announcements, Emergency, Maintenance, QR, Trips"
+        ],
+        "summary": "Delete trip (admin)",
+        "operationId": "Deletetripadmin104",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "default": {
             "description": "See README/Postman examples; errors use { \"error\": { \"message\": \"...\" } }"
@@ -2477,7 +3373,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats dashboard (admin)",
-        "operationId": "Statsdashboardadmin80",
+        "operationId": "Statsdashboardadmin106",
         "parameters": [],
         "responses": {
           "default": {
@@ -2497,7 +3393,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats scoreboard",
-        "operationId": "Statsscoreboard81",
+        "operationId": "Statsscoreboard107",
         "parameters": [],
         "responses": {
           "default": {
@@ -2512,7 +3408,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats red zones",
-        "operationId": "Statsredzones82",
+        "operationId": "Statsredzones108",
         "parameters": [],
         "responses": {
           "default": {
@@ -2527,7 +3423,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats hotspots",
-        "operationId": "Statshotspots83",
+        "operationId": "Statshotspots109",
         "parameters": [],
         "responses": {
           "default": {
@@ -2542,7 +3438,7 @@
           "Stats (public aliases)"
         ],
         "summary": "Stats recurring (admin)",
-        "operationId": "Statsrecurringadmin84",
+        "operationId": "Statsrecurringadmin110",
         "parameters": [],
         "responses": {
           "default": {

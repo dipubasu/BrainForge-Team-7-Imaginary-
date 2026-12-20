@@ -20,13 +20,17 @@ export async function processPhoto(file) {
   try {
     const sharpMod = await import('sharp');
     const sharp = sharpMod.default;
-    let pipeline = sharp(file.buffer, { failOn: 'none' })
-      .rotate()
-      .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true });
-    let buffer = await pipeline.clone().webp({ quality: 72 }).toBuffer();
-    for (const q of [55, 40, 28, 18]) {
+    // Quality first, then smaller dimensions, until the ~20 KB target is met.
+    let buffer = null;
+    for (const side of [MAX_SIDE, 600, 450, 320, 220]) {
+      const pipeline = sharp(file.buffer, { failOn: 'none' })
+        .rotate()
+        .resize({ width: side, height: side, fit: 'inside', withoutEnlargement: true });
+      for (const q of [72, 55, 40, 28, 18]) {
+        buffer = await pipeline.clone().webp({ quality: q }).toBuffer();
+        if (buffer.length <= TARGET_BYTES) break;
+      }
       if (buffer.length <= TARGET_BYTES) break;
-      buffer = await pipeline.clone().webp({ quality: q }).toBuffer();
     }
     const filename = `${name}.webp`;
     await fs.writeFile(path.join(config.uploadDir, filename), buffer);

@@ -6,6 +6,7 @@ export const parseIssue = (row) => row && ({
   ...row,
   sensitive_location: Boolean(row.sensitive_location),
   is_simulated: Boolean(row.is_simulated),
+  is_hidden: Boolean(row.is_hidden),
   priority_breakdown: JSON.parse(row.priority_breakdown || '{}'),
 });
 
@@ -45,8 +46,9 @@ export async function update(id, fields) {
 }
 
 export async function list({ status, categoryId, ward, departmentId, reporterId, search,
-  minLat, maxLat, minLng, maxLng, simulated, limit = 50, offset = 0, orderBy = 'created_at DESC' } = {}) {
+  minLat, maxLat, minLng, maxLng, simulated, includeHidden = false, limit = 50, offset = 0, orderBy = 'created_at DESC' } = {}) {
   const where = []; const params = [];
+  if (!includeHidden) where.push('is_hidden = 0');
   constStatuses(status).forEach((s) => { where.push('status = ?'); params.push(s); });
   const add = (sql, v) => { if (v != null && v !== '') { where.push(sql); params.push(v); } };
   add('category_id = ?', categoryId); add('ward = ?', ward);
@@ -66,8 +68,9 @@ function constStatuses(status) {
   return Array.isArray(status) ? status : [status];
 }
 
-export async function count({ status, categoryId, ward, departmentId } = {}) {
+export async function count({ status, categoryId, ward, departmentId, includeHidden = false } = {}) {
   const where = []; const params = [];
+  if (!includeHidden) where.push('is_hidden = 0');
   constStatuses(status).forEach((s) => { where.push('status = ?'); params.push(s); });
   const add = (sql, v) => { if (v != null && v !== '') { where.push(sql); params.push(v); } };
   add('category_id = ?', categoryId); add('ward = ?', ward); add('department_id = ?', departmentId);
@@ -76,9 +79,10 @@ export async function count({ status, categoryId, ward, departmentId } = {}) {
 }
 
 /** Issues near a point (bounding-box prefilter applied by caller/service). */
-export async function near(lat, lng, { radiusBox, categoryId = null, openOnly = false, excludeId = null, limit = 50 } = {}) {
+export async function near(lat, lng, { radiusBox, categoryId = null, openOnly = false, excludeId = null, includeHidden = false, limit = 50 } = {}) {
   const where = ['lat BETWEEN ? AND ?', 'lng BETWEEN ? AND ?'];
   const params = [radiusBox.minLat, radiusBox.maxLat, radiusBox.minLng, radiusBox.maxLng];
+  if (!includeHidden) where.push('is_hidden = 0');
   if (categoryId) { where.push('category_id = ?'); params.push(categoryId); }
   if (excludeId) { where.push('id != ?'); params.push(excludeId); }
   if (openOnly) { where.push(`status IN (${OPEN_STATUSES.map(() => '?').join(',')})`); params.push(...OPEN_STATUSES); }
@@ -97,8 +101,13 @@ export async function allIssues() {
 export async function countResolvedNear(radiusBox, categoryId) {
   const boxes = radiusBox;
   const rows = await query(
-    `SELECT COUNT(*) AS n FROM issues WHERE category_id = ? AND status IN ('resolved','citizen_confirmed')
+    `SELECT COUNT(*) AS n FROM issues WHERE category_id = ? AND status IN ('resolved','citizen_confirmed') AND is_hidden = 0
      AND lat BETWEEN ? AND ? AND lng BETWEEN ? AND ?`,
     [categoryId, boxes.minLat, boxes.maxLat, boxes.minLng, boxes.maxLng]);
   return Number(rows[0]?.n || 0);
+}
+
+export async function softDelete(id) {
+  await execute('UPDATE issues SET is_hidden = 1, updated_at = ? WHERE id = ?', [nowIso(), id]);
+  return findById(id);
 }
