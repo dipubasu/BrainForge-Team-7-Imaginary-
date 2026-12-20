@@ -91,6 +91,15 @@ their department's work; only the reporter can confirm/reopen; resolve requires 
 - **Never commit `.env`** (contains the connection string). Rotate the DB password if it was
   shared outside the team.
 
+## Postman
+
+Import both files from `postman/`:
+
+- `postman/NagarSetu.postman_collection.json` — 82 requests covering all 79 routes (folders: Health, Auth, Users, Meta & Geo, Issues, Workflow, Comments, Notifications, Admin, Ops, Announcements/QR/Trips, Stats)
+- `postman/NagarSetu.postman_environment.json` — `base_url` + empty token variables (no secrets)
+
+Run order: start server + seed → send the three **Login** requests (tokens auto-save) → **Categories/Departments** (ids auto-save) → **Create issue** (`issue_id` auto-saves) → Workflow folder (verify → assign → start → resolve with photo) → Confirm in the Citizen folder. Regenerate anytime with `node postman/generate-collection.mjs`.
+
 ## Verified
 
 - `npm test` — 9/9 unit tests.
