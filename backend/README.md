@@ -8,6 +8,19 @@ Implements the backend + database parts of the build spec
 (`BrainForge-Team7-Build-Spec-For-Team-And-AI (1).pdf`). Frontend (React) is a
 separate part and is **not** in this folder.
 
+## URLs (local + live)
+
+| | Local | Live (Vercel) |
+|---|---|---|
+| API root | http://localhost:4000/ | https://backend-xi-tan.vercel.app/ |
+| API base | http://localhost:4000/api | https://backend-xi-tan.vercel.app/api |
+| Swagger docs | http://localhost:4000/api-docs | https://backend-xi-tan.vercel.app/api-docs/ |
+| Health | http://localhost:4000/api/health | https://backend-xi-tan.vercel.app/api/health |
+
+- **Local:** run backend on your PC, frontend uses `http://localhost:4000/api`.
+- **Live:** Vercel deploy uses Supabase Postgres (`DB_MODE=postgres`), frontend uses `https://backend-xi-tan.vercel.app/api`.
+- Frontend should switch by environment, e.g. `VITE_API_BASE_URL` = local URL in dev, Vercel URL in production.
+
 ## Quick start (Windows PowerShell)
 
 ```powershell
