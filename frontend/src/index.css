@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Nunito", system-ui, -apple-system, sans-serif;
+  --color-canvas: #ECEAE2;
+  --color-linen: #ECEAE2;
+  --color-ivory: #FAF9F6;
+  --color-stone-soft: #DFDBD0;
+  --color-taupe: #A38D74;
+  --color-taupe-dark: #85715C;
+  --color-espresso: #3F3128;
+  --color-espresso-hover: #2E231C;
+  --color-terracotta: #C94A38;
+  --color-civic-green: #3F8A3E;
+}
+
+body {
+  background-color: #ECEAE2;
+  color: #332922;
+  font-family: "Nunito", "Plus Jakarta Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Plus Jakarta Sans", "Nunito", system-ui, sans-serif;
+}
