@@ -16,10 +16,11 @@ separate part and is **not** in this folder.
 | API base | http://localhost:4000/api | https://backend-xi-tan.vercel.app/api |
 | Swagger docs | http://localhost:4000/api-docs | https://backend-xi-tan.vercel.app/api-docs/ |
 | Health | http://localhost:4000/api/health | https://backend-xi-tan.vercel.app/api/health |
+| Frontend | http://localhost:5173 | https://frontend-virid-ten-b0rfop29hl.vercel.app |
 
-- **Local:** run backend on your PC, frontend uses `http://localhost:4000/api`.
-- **Live:** Vercel deploy uses Supabase Postgres (`DB_MODE=postgres`), frontend uses `https://backend-xi-tan.vercel.app/api`.
-- Frontend should switch by environment, e.g. `VITE_API_BASE_URL` = local URL in dev, Vercel URL in production.
+- **Local:** run backend on your PC (`npm run dev`), frontend uses `http://localhost:4000/api` by default.
+- **Live:** Vercel backend uses Supabase Postgres (`DB_MODE=postgres`); Vercel frontend uses `VITE_API_URL=https://backend-xi-tan.vercel.app/api`.
+- `frontend/src/lib/api.js` auto-selects `http://localhost:4000/api` on localhost and `https://backend-xi-tan.vercel.app/api` elsewhere, or `VITE_API_URL` if set.
 
 ## Quick start (Windows PowerShell)
 
