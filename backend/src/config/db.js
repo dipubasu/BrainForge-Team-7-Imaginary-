@@ -156,7 +156,17 @@ let pgAvailable = false;
 let primaryName = 'sqlite';
 
 export async function initDb() {
-  sqlite = new SqliteClient(config.sqlitePath);
+  const postgresOnly = config.dbMode === 'postgres' && Boolean(config.databaseUrl);
+  if (!postgresOnly) {
+    try {
+      sqlite = new SqliteClient(config.sqlitePath);
+    } catch (e) {
+      console.warn(`[db] SQLite unavailable (${e.message})`);
+      sqlite = null;
+    }
+  } else {
+    sqlite = null; // postgres-only mode (e.g. Vercel serverless)
+  }
   pgAvailable = false;
   if (config.databaseUrl && config.dbMode !== 'sqlite') {
     pgClient = new PgClient(config.databaseUrl);
@@ -166,21 +176,24 @@ export async function initDb() {
     } catch (e) {
       // Keep the pool object: writes queue into outbox and recovery probes can
       // succeed later without a restart (previously the client was discarded).
-      console.warn(`[db] PostgreSQL unavailable (${e.message}) — using SQLite`);
+      console.warn(`[db] PostgreSQL unavailable (${e.message}) - using SQLite`);
       pgAvailable = false;
     }
   }
   primaryName = config.dbMode === 'postgres' && pgAvailable ? 'postgres'
     : config.dbMode === 'sqlite' ? 'sqlite'
-    : pgAvailable ? 'postgres' : 'sqlite';
-  console.log(`[db] primary=${primaryName} postgres=${pgAvailable ? 'up' : 'down'} sqlite=up`);
+    : pgAvailable ? 'postgres' : (sqlite ? 'sqlite' : 'postgres');
+  console.log(`[db] primary=${primaryName} postgres=${pgAvailable ? 'up' : 'down'} sqlite=${sqlite ? 'up' : 'off'}`);
   await replayOutbox().catch((e) => console.warn('[db] outbox replay:', e.message));
   return getDbStatus();
 }
 
 const client = (name) => (name === 'postgres' ? pgClient : sqlite);
 const primary = () => client(primaryName);
-const mirrorName = () => (primaryName === 'postgres' ? 'sqlite' : pgAvailable || pgClient ? 'postgres' : null);
+const mirrorName = () => {
+  if (primaryName === 'postgres') return sqlite ? 'sqlite' : null;
+  return (pgAvailable || pgClient) ? 'postgres' : null;
+};
 
 export function getDbStatus() {
   return {
@@ -252,11 +265,15 @@ export async function execute(sql, params = [], opts = {}) {
     if (primaryName === 'postgres') recordPgSuccess();
   } catch (e) {
     if (primaryName === 'postgres' && isTransientDbError(e)) {
-      console.warn('[db] PostgreSQL transient failure on write — writing to SQLite + outbox:', e.message);
       recordPgFailure();
-      result = await sqlite.query(sql, params);
-      await queueOutbox('postgres', sql, params, e.message);
-      return result.rows;
+      if (sqlite) {
+        console.warn('[db] PostgreSQL transient failure on write - writing to SQLite + outbox:', e.message);
+        result = await sqlite.query(sql, params);
+        await queueOutbox('postgres', sql, params, e.message);
+        return result.rows;
+      }
+      console.warn('[db] PostgreSQL transient failure on write (no sqlite mirror):', e.message);
+      throw e;
     }
     throw e;
   }
