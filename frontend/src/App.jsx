@@ -19,6 +19,7 @@ import ReportDrawer from './components/ReportDrawer';
 import TrackStatus from './pages/TrackStatus';
 import { SAMPLE_ISSUES } from './lib/sampleData';
 import { setToken } from './lib/api';
+import AuthorityDashboard from './pages/AuthorityDashboard';
 import { loadLocalReports,
   mergeIssues,
   removeLocalReport,
@@ -301,6 +302,15 @@ export default function App() {
 
   if (!user) {
     return <LoginPage onLoginSuccess={handleLoginSuccess} />;
+  }
+
+  if (user.role === 'admin') {
+    return (
+      <AuthorityDashboard
+        user={user}
+        onLogout={handleLogout}
+      />
+    );
   }
 
   return (
